@@ -1,4 +1,4 @@
-import { forwardRef } from 'react';
+import { forwardRef, useState } from 'react';
 import './Button.css';
 
 /**
@@ -27,6 +27,16 @@ import './Button.css';
  * prop — per the component's own Figma spec: "Do not set state manually."
  * `disabled` and `loading` stay as props because they're genuinely
  * app-driven, not pointer-driven.
+ *
+ * Press feedback: a ripple from the pointer-down position, reusing the
+ * existing hover colour (no new colour tokens) — chosen 2026-12-15 after
+ * comparing variants in Storybook's Button press animation PoC. A
+ * scale-down variant was tried too and parked for a possible future
+ * consumer-facing context, not wired in here. Timing (150ms hover fade,
+ * 300ms ripple — tightened from the PoC's 450ms, which read as slower
+ * than Material's own ripple — cubic-bezier(0.2,0,0,1)) are local
+ * placeholders in Button.css — not yet promoted to --pepper-motion-*
+ * Figma tokens.
  */
 
 const SIZES = {
@@ -76,7 +86,7 @@ const STYLES = {
   },
   'outline-brand': {
     background: 'transparent',
-    backgroundHover: 'var(--pepper-color-bg-surface-brand-subtle)',
+    backgroundHover: 'var(--pepper-color-bg-overlay-state-hover-default)',
     text: 'var(--pepper-color-fg-text-brand-default)',
     border: 'var(--pepper-color-fg-stroke-brand-default)',
   },
@@ -127,6 +137,7 @@ export const Button = forwardRef(function Button(
     loading = false,
     type = 'button',
     className,
+    onPointerDown,
     ...rest
   },
   ref,
@@ -136,6 +147,22 @@ export const Button = forwardRef(function Button(
   const isDisabled = disabled || loading;
   const radius = shape === 'square' ? SQUARE_RADIUS[size] : 'var(--pepper-border-radius-full)';
 
+  const [ripples, setRipples] = useState([]);
+
+  const handlePointerDown = (e) => {
+    if (!isDisabled) {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const diameter = Math.max(rect.width, rect.height) * 2;
+      const id = Date.now() + Math.random();
+      setRipples((r) => [
+        ...r,
+        { id, diameter, x: e.clientX - rect.left - diameter / 2, y: e.clientY - rect.top - diameter / 2 },
+      ]);
+      setTimeout(() => setRipples((r) => r.filter((d) => d.id !== id)), 500);
+    }
+    onPointerDown?.(e);
+  };
+
   return (
       <button
         ref={ref}
@@ -144,6 +171,7 @@ export const Button = forwardRef(function Button(
         aria-busy={loading || undefined}
         data-pepper-button
         className={className}
+        onPointerDown={handlePointerDown}
         style={{
           '--pepper-button-bg': styleSpec.background,
           '--pepper-button-bg-hover': styleSpec.backgroundHover,
@@ -162,10 +190,18 @@ export const Button = forwardRef(function Button(
           whiteSpace: 'nowrap',
           cursor: isDisabled ? 'not-allowed' : 'pointer',
           boxSizing: 'border-box',
-          transition: 'background 0.1s ease',
         }}
         {...rest}
       >
+        <span className="pepper-button-ripple-clip" style={{ borderRadius: radius }}>
+          {ripples.map((r) => (
+            <span
+              key={r.id}
+              className="pepper-button-ripple-dot"
+              style={{ width: r.diameter, height: r.diameter, left: r.x, top: r.y }}
+            />
+          ))}
+        </span>
         {loading ? (
           <Spinner size={sizeSpec.icon} />
         ) : (

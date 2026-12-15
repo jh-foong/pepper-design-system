@@ -93,6 +93,19 @@ function buildTypeStyles(tokens) {
   );
 }
 
+// WCAG 1.4.4 (Resize Text) expects font sizes in relative units so they scale
+// with a user's browser zoom/font-size setting. Our tokens are authored in px
+// (Figma is px-native), so this is computed for display only — the CSS stays
+// px/var(--pepper-typography-*); it just saves devs hand-writing CSS against
+// these tokens from doing their own px÷16 conversion.
+const ROOT_FONT_SIZE_PX = 16;
+
+function pxToRem(px) {
+  const value = parseFloat(px);
+  if (Number.isNaN(value)) return null;
+  return `${+(value / ROOT_FONT_SIZE_PX).toFixed(3)}rem`;
+}
+
 /** Resolved `font` shorthand ("700 96px/100px "Manrope"") -> its parts. */
 function parseFontShorthand(value) {
   const match = value.match(/^(\d+)\s+([\d.]+)px\/([\d.]+)px\s+"?([^"]+)"?$/);
@@ -193,7 +206,9 @@ function TypeRow({ meta, breakpoint, responsive, sampleTextOverride }) {
         </div>
         {spec && (
           <>
-            <div>size: {spec.size}</div>
+            <div>
+              size: {spec.size} <span style={{ opacity: 0.6 }}>({pxToRem(spec.size)})</span>
+            </div>
             <div>line-height: {spec.lineHeight}</div>
             <div>weight: {spec.weight}</div>
           </>

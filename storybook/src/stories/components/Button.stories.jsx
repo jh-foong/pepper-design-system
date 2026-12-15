@@ -180,3 +180,54 @@ export const States = {
     </div>
   ),
 };
+
+// "Before" column only: scoped overrides that undo the 2026-12-15 press-feedback
+// changes (ripple + :active colour reuse), recreating the exact prior behaviour
+// for comparison. Not shipped — lives only in this story.
+const BEFORE_DEMO_CSS = `
+  .pepper-button-demo-before [data-pepper-button] {
+    transition: background 0.1s ease;
+  }
+  .pepper-button-demo-before [data-pepper-button]:active:not(:disabled) {
+    background: var(--pepper-button-bg);
+  }
+  .pepper-button-demo-before .pepper-button-ripple-clip {
+    display: none;
+  }
+`;
+
+function PressFeedbackRow({ label }) {
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+      <span style={{ font: 'var(--pepper-typography-label-sm)' }}>{label}</span>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+        <Button style="brand">Brand</Button>
+        <Button style="outline">Outline</Button>
+        <Button style="ghost">Ghost</Button>
+        <Button style="negative">Negative</Button>
+      </div>
+    </div>
+  );
+}
+
+export const PressFeedback = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <div>
+      <style>{BEFORE_DEMO_CSS}</style>
+      <p style={{ font: 'var(--pepper-typography-body-md)', margin: '0 0 24px' }}>
+        Hover, then press and hold each button to compare. <strong>v1</strong> had no feedback beyond
+        hover — pressing (especially via keyboard or touch, away from a hover state) looked no different
+        from idle. <strong>v2</strong> (2026-12-15) reuses the existing hover colour for the press itself
+        plus a ripple from the pointer-down point, so a press always visibly registers. Toggle your OS
+        "Reduce motion" setting to see the fallback (static inset outline, no ripple).
+      </p>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 48 }}>
+        <div className="pepper-button-demo-before">
+          <PressFeedbackRow label="Before v1 (no pressed feedback)" />
+        </div>
+        <PressFeedbackRow label="After v2 (ripple effect applied)" />
+      </div>
+    </div>
+  ),
+};
