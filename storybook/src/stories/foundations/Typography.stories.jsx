@@ -76,21 +76,63 @@ function parseTypographyName(name) {
   return { category, step: stepParts.join('-'), breakpoint };
 }
 
-/** Groups every --pepper-typography-* token into one entry per (category, step), keyed by breakpoint. */
+// Decoration variants (confirmed real on Figma's Bell "Typography" board —
+// dedicated "Underline Variants" / "Dashed Variants" sections, not
+// incidental) — only exist for Body/Label/Legal, never Heading/Display, and
+// never combined with a Tablet/Mobile breakpoint.
+const VARIANT_SUFFIXES = ['underlined', 'dashed'];
+
+function stripVariantSuffix(name) {
+  for (const variant of VARIANT_SUFFIXES) {
+    if (name.endsWith(`-${variant}`)) {
+      return { base: name.slice(0, -(variant.length + 1)), variant };
+    }
+  }
+  return { base: name, variant: null };
+}
+
+/**
+ * Groups every --pepper-typography-* token into one entry per (category,
+ * step), keyed by breakpoint — plus a separate flat list of Underline/Dashed
+ * variant tokens, which don't have breakpoints of their own.
+ */
 function buildTypeStyles(tokens) {
   const entries = new Map();
+  const variantEntries = [];
   for (const token of tokens) {
-    if (token.name.includes('underlined') || token.name.includes('dashed')) continue;
+    const { base, variant } = stripVariantSuffix(token.name);
+    if (variant) {
+      const { category, step } = parseTypographyName(base);
+      variantEntries.push({ category, step, variant, tokenName: token.name });
+      continue;
+    }
     const { category, step, breakpoint } = parseTypographyName(token.name);
     const key = `${category}-${step}`;
     if (!entries.has(key)) entries.set(key, { category, step, tokens: {} });
     entries.get(key).tokens[breakpoint] = token.name;
   }
-  return [...entries.values()].sort(
+  const styles = [...entries.values()].sort(
     (a, b) =>
       CATEGORIES.findIndex((c) => c.key === a.category) - CATEGORIES.findIndex((c) => c.key === b.category) ||
       stepSortValue(a.category, a.step) - stepSortValue(b.category, b.step),
   );
+  variantEntries.sort(
+    (a, b) => stepSortValue(a.category, a.step) - stepSortValue(b.category, b.step) || a.variant.localeCompare(b.variant),
+  );
+  return { styles, variantEntries };
+}
+
+// WCAG 1.4.4 (Resize Text) expects font sizes in relative units so they scale
+// with a user's browser zoom/font-size setting. Our tokens are authored in px
+// (Figma is px-native), so this is computed for display only — the CSS stays
+// px/var(--pepper-typography-*); it just saves devs hand-writing CSS against
+// these tokens from doing their own px÷16 conversion.
+const ROOT_FONT_SIZE_PX = 16;
+
+function pxToRem(px) {
+  const value = parseFloat(px);
+  if (Number.isNaN(value)) return null;
+  return `${+(value / ROOT_FONT_SIZE_PX).toFixed(3)}rem`;
 }
 
 /** Resolved `font` shorthand ("700 96px/100px "Manrope"") -> its parts. */
@@ -162,11 +204,21 @@ function BreakpointTabs({ value, onChange }) {
   );
 }
 
-function TypeRow({ meta, breakpoint, responsive, sampleTextOverride }) {
-  const tokenName = (responsive && meta.tokens[breakpoint]) || meta.tokens.desktop;
+// The `font` shorthand can't carry text-decoration, so the Underline/Dashed
+// tokens resolve to the exact same value as their base style — confirmed via
+// getComputedStyle (--pepper-typography-body-lg-underlined is just
+// "400 18px/28px \"Manrope\"", same as body-lg). Figma's own preview rows spell
+// the dashed one out as "Dashed underline", i.e. underline + dashed style, not
+// a different line — so that's applied here explicitly, not from the token.
+const VARIANT_DECORATION = {
+  underlined: 'underline',
+  dashed: 'underline dashed',
+};
+
+function TypeRow({ tokenName, label, category, step, variant, sampleTextOverride }) {
   const value = resolvedValue(tokenName);
   const spec = parseFontShorthand(value);
-  const sampleText = sampleTextOverride || EXAMPLES[meta.category]?.[meta.step] || DEFAULT_SAMPLE;
+  const sampleText = sampleTextOverride || EXAMPLES[category]?.[step] || DEFAULT_SAMPLE;
 
   return (
     <div
@@ -182,18 +234,19 @@ function TypeRow({ meta, breakpoint, responsive, sampleTextOverride }) {
       <div
         style={{
           font: `var(${tokenName})`,
+          textDecoration: variant ? VARIANT_DECORATION[variant] : undefined,
           overflowWrap: 'break-word',
         }}
       >
         {sampleText}
       </div>
       <div style={{ fontFamily: CODE_FONT, fontSize: 12, lineHeight: 1.7 }}>
-        <div style={{ fontWeight: 600, fontSize: 13, marginBottom: 4, fontFamily: 'inherit' }}>
-          {meta.step.toUpperCase()}
-        </div>
+        <div style={{ fontWeight: 600, fontSize: 13, marginBottom: 4, fontFamily: 'inherit' }}>{label}</div>
         {spec && (
           <>
-            <div>size: {spec.size}</div>
+            <div>
+              size: {spec.size} <span style={{ opacity: 0.6 }}>({pxToRem(spec.size)})</span>
+            </div>
             <div>line-height: {spec.lineHeight}</div>
             <div>weight: {spec.weight}</div>
           </>
@@ -212,10 +265,11 @@ function TypographyShowcase({ sampleTextOverride }) {
   const [breakpoint, setBreakpoint] = useState('desktop');
 
   const tokens = useMemo(() => listTokens('--pepper-typography-'), []);
-  const styles = useMemo(() => buildTypeStyles(tokens), [tokens]);
+  const { styles, variantEntries } = useMemo(() => buildTypeStyles(tokens), [tokens]);
 
   const category = CATEGORIES.find((c) => c.key === activeCategory);
   const rows = styles.filter((s) => s.category === activeCategory);
+  const variantRows = variantEntries.filter((v) => v.category === activeCategory);
 
   return (
     <div>
@@ -245,12 +299,44 @@ function TypographyShowcase({ sampleTextOverride }) {
       {rows.map((meta) => (
         <TypeRow
           key={`${meta.category}-${meta.step}`}
-          meta={meta}
-          breakpoint={breakpoint}
-          responsive={category.responsive}
+          tokenName={(category.responsive && meta.tokens[breakpoint]) || meta.tokens.desktop}
+          label={meta.step.toUpperCase()}
+          category={meta.category}
+          step={meta.step}
           sampleTextOverride={sampleTextOverride}
         />
       ))}
+
+      {variantRows.length > 0 && (
+        <>
+          <h4 style={{ font: 'var(--pepper-typography-heading-h5)', margin: '32px 0 8px' }}>
+            Underline &amp; dashed variants
+          </h4>
+          <p
+            style={{
+              font: 'var(--pepper-typography-body-sm)',
+              margin: '0 0 16px',
+              color: 'var(--pepper-color-fg-text-secondary)',
+            }}
+          >
+            Decoration variants documented on the Bell spec board — not every size has one in Figma,
+            so some steps below are missing on purpose. The underline/dashed itself isn't carried by
+            the token (the <code>font</code> shorthand can't hold text-decoration), so it's applied
+            here to match Figma's preview rows.
+          </p>
+          {variantRows.map((v) => (
+            <TypeRow
+              key={`${v.category}-${v.step}-${v.variant}`}
+              tokenName={v.tokenName}
+              label={`${v.step.toUpperCase()} · ${v.variant}`}
+              category={v.category}
+              step={v.step}
+              variant={v.variant}
+              sampleTextOverride={sampleTextOverride}
+            />
+          ))}
+        </>
+      )}
     </div>
   );
 }
