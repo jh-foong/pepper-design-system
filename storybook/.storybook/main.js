@@ -19,7 +19,8 @@ const config = {
     "../src/stories/foundations/Spacing.stories.jsx",
     "../src/stories/foundations/Layout.stories.jsx",
     "../src/stories/components/Button.stories.jsx",
-    "../src/stories/components/ButtonPressPoC.stories.jsx"
+    "../src/stories/components/ButtonPressPoC.stories.jsx",
+    "../src/stories/meta/SyncStatus.stories.jsx"
   ],
   "addons": [
     "@chromatic-com/storybook",
