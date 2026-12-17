@@ -32,9 +32,14 @@ function resolvedPageBackground() {
 }
 
 export function contrastTextColor(hex) {
-  if (!hex?.startsWith('#') || hex.length < 7) return '#000';
-  const c = hex.replace('#', '');
-  const alpha = c.length >= 8 ? parseInt(c.substring(6, 8), 16) / 255 : 1;
+  if (!hex?.startsWith('#')) return '#000';
+  // The production build's CSS minifier shortens any #RRGGBB(AA) hex whose
+  // digit pairs repeat into 3/4-digit shorthand (#ffffff33 -> #fff3) — a
+  // valid colour, so it must be expanded back out rather than rejected.
+  let c = hex.slice(1);
+  if (c.length === 3 || c.length === 4) c = [...c].map((ch) => ch + ch).join('');
+  if (c.length !== 6 && c.length !== 8) return '#000';
+  const alpha = c.length === 8 ? parseInt(c.substring(6, 8), 16) / 255 : 1;
   const bg = resolvedPageBackground();
   const lin = (v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
   const [r, g, b] = [0, 2, 4].map((i, idx) => {
