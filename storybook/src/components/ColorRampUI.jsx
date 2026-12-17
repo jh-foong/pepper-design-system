@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { hexToRgba, compositeOverRgb, relativeLuminance } from '../utils/color';
 
 /**
  * Shared ramp presentation, styled after the Atlassian Design System's color
@@ -25,30 +26,18 @@ export function hexToRgb(hex) {
 // the colour actually composited over the CURRENT page background (which
 // flips between light and dark with the theme toggle), not a hardcoded one.
 function resolvedPageBackground() {
-  if (typeof document === 'undefined') return [255, 255, 255];
+  if (typeof document === 'undefined') return { r: 255, g: 255, b: 255 };
   const match = getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g);
-  if (!match || match.length < 3) return [255, 255, 255];
-  return match.slice(0, 3).map(Number);
+  if (!match || match.length < 3) return { r: 255, g: 255, b: 255 };
+  const [r, g, b] = match.slice(0, 3).map(Number);
+  return { r, g, b };
 }
 
 export function contrastTextColor(hex) {
-  if (!hex?.startsWith('#')) return '#000';
-  // The production build's CSS minifier shortens any #RRGGBB(AA) hex whose
-  // digit pairs repeat into 3/4-digit shorthand (#ffffff33 -> #fff3) — a
-  // valid colour, so it must be expanded back out rather than rejected.
-  let c = hex.slice(1);
-  if (c.length === 3 || c.length === 4) c = [...c].map((ch) => ch + ch).join('');
-  if (c.length !== 6 && c.length !== 8) return '#000';
-  const alpha = c.length === 8 ? parseInt(c.substring(6, 8), 16) / 255 : 1;
-  const bg = resolvedPageBackground();
-  const lin = (v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
-  const [r, g, b] = [0, 2, 4].map((i, idx) => {
-    const channel = parseInt(c.substring(i, i + 2), 16);
-    const composited = alpha * channel + (1 - alpha) * bg[idx];
-    return lin(composited / 255);
-  });
-  const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  return luminance > 0.4 ? '#000' : '#fff';
+  const fg = hexToRgba(hex);
+  if (!fg) return '#000';
+  const composited = compositeOverRgb(fg, resolvedPageBackground());
+  return relativeLuminance(composited) > 0.4 ? '#000' : '#fff';
 }
 
 export function CopyIcon({ color }) {

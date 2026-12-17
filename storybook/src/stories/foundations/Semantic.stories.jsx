@@ -1,6 +1,122 @@
 import { useMemo, useState } from 'react';
-import { listTokens, groupByFirstSegment, resolvedValueForBreakpoint } from '../../utils/tokens';
+import { listTokens, groupByFirstSegment, resolvedValue, resolvedValueForBreakpoint } from '../../utils/tokens';
 import { ColorRamp } from '../../components/ColorRampUI';
+import { tokenContrastRatio, requiredRatio, hexToRgba } from '../../utils/color';
+
+// Content colours tested against every Surface/Overlay token — the two most
+// common things that actually sit on a surface (body text and icons), each
+// at all three emphasis levels, per the user's own spec (2026-12-17).
+const CONTENT_CHECKS = [
+  { key: 'text-primary', label: 'Text / Primary', token: '--pepper-color-fg-text-primary', usage: 'normal-text' },
+  { key: 'text-secondary', label: 'Text / Secondary', token: '--pepper-color-fg-text-secondary', usage: 'normal-text' },
+  { key: 'text-tertiary', label: 'Text / Tertiary', token: '--pepper-color-fg-text-tertiary', usage: 'normal-text' },
+  { key: 'icon-primary', label: 'Icon / Primary', token: '--pepper-color-fg-icon-primary', usage: 'non-text' },
+  { key: 'icon-secondary', label: 'Icon / Secondary', token: '--pepper-color-fg-icon-secondary', usage: 'non-text' },
+  { key: 'icon-tertiary', label: 'Icon / Tertiary', token: '--pepper-color-fg-icon-tertiary', usage: 'non-text' },
+];
+
+/** Pass/Fail badge — styled after Habanero's Tag/Bold component (node 9289:4667 fail, 9289:4668 pass), sized to Tag's own "2xs / dense UI, data tables" guidance since that's exactly this use case. */
+function ContrastBadge({ ratio, usage }) {
+  if (ratio == null) return null;
+  const pass = ratio >= requiredRatio(usage);
+  return (
+    <span
+      style={{
+        font: 'var(--pepper-typography-label-2xs)',
+        display: 'inline-flex',
+        alignItems: 'center',
+        height: 20,
+        padding: '0 8px',
+        borderRadius: 'var(--pepper-border-radius-full)',
+        background: pass ? 'var(--pepper-color-bg-surface-positive)' : 'var(--pepper-color-bg-surface-negative)',
+        color: 'var(--pepper-color-static-text-inverse-primary)',
+        whiteSpace: 'nowrap',
+      }}
+    >
+      {pass ? 'Pass' : 'Fail'} {ratio.toFixed(1)}:1
+    </span>
+  );
+}
+
+/** One content-colour's live contrast check against a resolved (possibly translucent) background hex. */
+function ContrastCheckRow({ check, bgHex, pageBg, theme }) {
+  const fgHex = theme === 'dark' ? resolvedValueForBreakpoint(check.token, 'dark') : resolvedValue(check.token);
+  const ratio = useMemo(() => tokenContrastRatio(fgHex, bgHex, pageBg), [fgHex, bgHex, pageBg]);
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: '4px 0' }}>
+      <span style={{ font: 'var(--pepper-typography-body-sm)', display: 'flex', alignItems: 'center', gap: 8 }}>
+        <span
+          style={{
+            width: 14,
+            height: 14,
+            borderRadius: '50%',
+            background: fgHex || 'transparent',
+            border: '1px solid var(--pepper-color-fg-stroke-subtle)',
+            flexShrink: 0,
+          }}
+        />
+        {check.label}
+      </span>
+      <ContrastBadge ratio={ratio} usage={check.usage} />
+    </div>
+  );
+}
+
+/**
+ * A rough in-context preview of the surface — sample heading + body text and
+ * an icon, in the real Text/Icon Primary & Secondary tokens, so this reads
+ * like roughly what a real card looks like rather than a flat colour swatch.
+ * The icon glyph itself is a plain placeholder (no icon library is wired
+ * into Storybook yet — that's a separate, upcoming piece of work), only its
+ * colour comes from a real token.
+ */
+function SurfaceMockup({ token, label, theme }) {
+  const resolve = (name) => (theme === 'dark' ? resolvedValueForBreakpoint(name, 'dark') : resolvedValue(name));
+  const textPrimary = resolve('--pepper-color-fg-text-primary');
+  const textSecondary = resolve('--pepper-color-fg-text-secondary');
+  const iconPrimary = resolve('--pepper-color-fg-icon-primary');
+
+  return (
+    <div style={{ background: `var(${token.name})`, padding: 16 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style={{ flexShrink: 0 }}>
+          <circle cx="8" cy="8" r="6" stroke={iconPrimary || '#000'} strokeWidth="1.5" />
+          <path d="M8 5v3.5l2 2" stroke={iconPrimary || '#000'} strokeWidth="1.5" strokeLinecap="round" />
+        </svg>
+        <span style={{ font: 'var(--pepper-typography-label-sm)', color: textPrimary || '#000' }}>{label}</span>
+      </div>
+      <div style={{ font: 'var(--pepper-typography-body-sm)', color: textSecondary || '#000' }}>
+        Sample body text on this surface.
+      </div>
+    </div>
+  );
+}
+
+/**
+ * PILOT — live preview + full contrast breakdown for one Surface/Overlay
+ * token, built against just the "accent" Surface group for now so the
+ * density (6 checks x every token in a group) can be reviewed before
+ * deciding whether to scale this to every group + Overlay.
+ */
+function ContrastAuditCard({ token, label, theme, pageBg }) {
+  return (
+    <div
+      style={{
+        border: '1px solid var(--pepper-color-fg-stroke-subtle)',
+        borderRadius: 8,
+        overflow: 'hidden',
+        marginBottom: 16,
+      }}
+    >
+      <SurfaceMockup token={token} label={label} theme={theme} />
+      <div style={{ padding: '8px 16px' }}>
+        {CONTENT_CHECKS.map((check) => (
+          <ContrastCheckRow key={check.key} check={check} bgHex={token.value} pageBg={pageBg} theme={theme} />
+        ))}
+      </div>
+    </div>
+  );
+}
 
 // Category copy taken verbatim from the Bell "Semantic Colours & Opacities"
 // board (node 40001204:1646) — checked against Figma's live bound variables
@@ -177,6 +293,53 @@ function TokenGroups({ prefix, theme }) {
   );
 }
 
+/**
+ * Live contrast audit for every token under `prefix`, grouped by family (same
+ * grouping as TokenGroups), each token checked against Text and Icon at all
+ * three emphasis levels. Used for Surface and Overlay.
+ */
+function ContrastAudit({ prefix, theme, heading, description }) {
+  const baseTokens = useMemo(() => listTokens(prefix), [prefix]);
+  const themedTokens = useMemo(
+    () =>
+      baseTokens.map((t) => ({
+        ...t,
+        value: theme === 'dark' ? resolvedValueForBreakpoint(t.name, 'dark') : t.value,
+      })),
+    [baseTokens, theme],
+  );
+  const groups = useMemo(() => groupByFirstSegment(themedTokens, prefix), [themedTokens, prefix]);
+  const groupKeys = useMemo(() => [...groups.keys()].sort(), [groups]);
+  const pageBg = useMemo(() => {
+    const hex = theme === 'dark' ? resolvedValueForBreakpoint('--pepper-color-bg-surface-primary', 'dark') : resolvedValue('--pepper-color-bg-surface-primary');
+    return hexToRgba(hex) ?? { r: 255, g: 255, b: 255, a: 1 };
+  }, [theme]);
+
+  return (
+    <div style={{ marginTop: 32 }}>
+      <h4 style={{ font: 'var(--pepper-typography-label-lg)', margin: '0 0 4px' }}>{heading}</h4>
+      <p style={{ font: 'var(--pepper-typography-body-sm)', color: 'var(--pepper-color-fg-text-secondary)', margin: '0 0 20px' }}>
+        {description}
+      </p>
+      {groupKeys.map((g) => {
+        const sorted = [...groups.get(g)].sort((a, b) => a.name.localeCompare(b.name));
+        return (
+          <div key={g} style={{ marginBottom: 24 }}>
+            <h5 style={{ font: 'var(--pepper-typography-label-md)', margin: '0 0 12px', textTransform: 'capitalize' }}>
+              {g.split('-').join(' / ')}
+            </h5>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 16 }}>
+              {sorted.map((t) => (
+                <ContrastAuditCard key={t.name} token={t} label={labelForGroup(t, g, prefix)} theme={theme} pageBg={pageBg} />
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 function CategoryShowcase({ category, theme }) {
   return (
     <div data-theme={theme === 'dark' ? 'dark' : undefined}>
@@ -190,6 +353,22 @@ function CategoryShowcase({ category, theme }) {
           <TokenGroups prefix={section.prefix} theme={theme} />
         </div>
       ))}
+      {category.key === 'surface' && (
+        <ContrastAudit
+          prefix="--pepper-color-bg-surface-"
+          theme={theme}
+          heading="Live contrast audit"
+          description="Every Surface token checked against Text and Icon at all three emphasis levels."
+        />
+      )}
+      {category.key === 'overlay' && (
+        <ContrastAudit
+          prefix="--pepper-color-bg-overlay-"
+          theme={theme}
+          heading="Live contrast audit"
+          description="Every Overlay token checked against Text and Icon at all three emphasis levels, composited over the primary surface — an overlay is translucent, so what actually ends up underneath it changes the result."
+        />
+      )}
     </div>
   );
 }
