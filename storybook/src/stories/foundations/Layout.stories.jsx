@@ -1,9 +1,18 @@
-import { Fragment, useMemo } from 'react';
+import { Fragment, useMemo, useRef, useState } from 'react';
 import { resolvedValue, resolvedValueForBreakpoint } from '../../utils/tokens';
 import { CopyLabel, CopyIcon } from '../../components/ColorRampUI';
 
 const CODE_FONT = "'SF Mono', 'Roboto Mono', ui-monospace, monospace";
 const BREAKPOINTS = ['desktop', 'tablet', 'mobile'];
+
+// Mobile/tablet/desktop anchor widths (375 / 768 / 1440) come straight from
+// GRID_STYLES below — this demo reuses them as its breakpoint thresholds so
+// the "simulated viewport width" lines up with the same values the rest of
+// this page already documents, rather than inventing new ones.
+const DEMO_MIN_WIDTH = 320;
+const DEMO_MAX_WIDTH = 1440;
+const DEMO_TABLET_AT = 768;
+const DEMO_DESKTOP_AT = 1440;
 
 // All copy on this page (descriptions, table headings, guidance text) is
 // taken verbatim from the Bell "Layout Grid & Responsive Spacing" board
@@ -261,6 +270,111 @@ function GridDiagram({ breakpoint, label }) {
   );
 }
 
+// Drag the handle to change a simulated viewport width and watch the
+// heading swap between the real --pepper-typography-heading-h1 /
+// -tablet / -mobile tokens (tokens/css/base/typography.css:11,22,23) — the
+// box resizes proportionally rather than rendering at the literal pixel
+// width, so the breakpoint crossover is visible without needing a 1440px
+// canvas. The 768px / 1440px crossover points are the same Tablet/Desktop
+// anchor widths GRID_STYLES already documents above, not new thresholds.
+function ResponsiveTypeDemo() {
+  const trackRef = useRef(null);
+  const draggingRef = useRef(false);
+  const [width, setWidth] = useState(DEMO_MAX_WIDTH);
+
+  const breakpoint = width < DEMO_TABLET_AT ? 'mobile' : width < DEMO_DESKTOP_AT ? 'tablet' : 'desktop';
+  const headingToken =
+    breakpoint === 'desktop' ? '--pepper-typography-heading-h1' : `--pepper-typography-heading-h1-${breakpoint}`;
+
+  const widthFromPointer = (clientX) => {
+    const track = trackRef.current;
+    if (!track) return width;
+    const rect = track.getBoundingClientRect();
+    const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+    return Math.round(DEMO_MIN_WIDTH + ratio * (DEMO_MAX_WIDTH - DEMO_MIN_WIDTH));
+  };
+
+  const handlePointerDown = (e) => {
+    draggingRef.current = true;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    setWidth(widthFromPointer(e.clientX));
+  };
+  const handlePointerMove = (e) => {
+    if (!draggingRef.current) return;
+    setWidth(widthFromPointer(e.clientX));
+  };
+  const handlePointerUp = () => {
+    draggingRef.current = false;
+  };
+
+  const cardWidthPct = ((width - DEMO_MIN_WIDTH) / (DEMO_MAX_WIDTH - DEMO_MIN_WIDTH)) * 70 + 30;
+
+  return (
+    <div style={{ marginTop: 32 }}>
+      <h4 style={{ font: 'var(--pepper-typography-heading-h4, var(--pepper-typography-label-lg))', margin: '0 0 8px' }}>
+        Try it: responsive type
+      </h4>
+      <p style={{ font: 'var(--pepper-typography-body-sm)', color: 'var(--pepper-color-fg-text-secondary)', margin: '0 0 16px' }}>
+        Drag the handle to simulate a narrower viewport. The heading below swaps between the real
+        Heading/H1 token and its <code>-tablet</code> / <code>-mobile</code> variants — same tokens
+        <code> TokenTable</code> on the Typography page documents, just resized live instead of
+        shown as a static spec.
+      </p>
+      <div style={{ font: 'var(--pepper-typography-label-sm)', marginBottom: 12 }}>
+        Simulated viewport · <span style={{ fontFamily: CODE_FONT }}>{width}px</span> ·{' '}
+        <strong style={{ textTransform: 'capitalize' }}>{breakpoint}</strong>
+      </div>
+      <div ref={trackRef} style={{ position: 'relative', width: '100%', maxWidth: DEMO_MAX_WIDTH }}>
+        <div
+          style={{
+            width: `${cardWidthPct}%`,
+            minWidth: 220,
+            boxSizing: 'border-box',
+            position: 'relative',
+            padding: '24px 40px 24px 24px',
+            borderRadius: 8,
+            border: '1px solid var(--pepper-color-fg-stroke-subtle)',
+            background: 'var(--pepper-color-bg-surface-brand-subtle)',
+          }}
+        >
+          <div style={{ font: `var(${headingToken})`, margin: 0 }}>Design that scales with you</div>
+          <div
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerUp}
+            style={{
+              position: 'absolute',
+              right: 6,
+              top: '50%',
+              transform: 'translateY(-50%)',
+              width: 16,
+              height: 48,
+              borderRadius: 4,
+              background: 'var(--pepper-color-fg-stroke-brand-default)',
+              cursor: 'ew-resize',
+              touchAction: 'none',
+            }}
+          />
+        </div>
+      </div>
+      <div
+        style={{
+          marginTop: 12,
+          display: 'flex',
+          alignItems: 'center',
+          gap: 6,
+          fontFamily: CODE_FONT,
+          fontSize: 11,
+          color: 'var(--pepper-color-fg-text-secondary)',
+        }}
+      >
+        <CopyLabel text="Token" value={headingToken} />
+        <CopyIcon color="#0a0a0a" />
+      </div>
+    </div>
+  );
+}
+
 function BreakpointsShowcase() {
   return (
     <div>
@@ -282,6 +396,7 @@ function BreakpointsShowcase() {
         <GridDiagram breakpoint="tablet" label="Tablet · 768px viewport · 8 columns" />
         <GridDiagram breakpoint="mobile" label="Mobile · 375px viewport · 4 columns" />
       </div>
+      <ResponsiveTypeDemo />
     </div>
   );
 }
