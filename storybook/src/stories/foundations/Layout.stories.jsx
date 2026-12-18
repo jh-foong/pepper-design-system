@@ -375,6 +375,114 @@ function ResponsiveTypeDemo() {
   );
 }
 
+// Same drag-handle -> simulated viewport width -> breakpoint mechanic as
+// ResponsiveTypeDemo below, this time driving the grid itself: the same
+// column/margin/gutter tokens GridDiagram shows statically per breakpoint,
+// now swapping live as the simulated viewport crosses the Tablet/Desktop
+// anchor widths. Columns jump at the crossover rather than easing — that's
+// the real breakpoint behaviour, not an animation gap.
+function DraggableGridDemo() {
+  const trackRef = useRef(null);
+  const draggingRef = useRef(false);
+  const [width, setWidth] = useState(DEMO_MAX_WIDTH);
+  const scale = 1 / 5;
+  const trackWidth = DEMO_MAX_WIDTH * scale;
+
+  const breakpoint = width < DEMO_TABLET_AT ? 'mobile' : width < DEMO_DESKTOP_AT ? 'tablet' : 'desktop';
+  const columns = parseInt(resolvedValue(`--pepper-core-size-canvas-columns-${breakpoint}`), 10);
+  const margin = resolvedValueForBreakpoint('--pepper-space-theme-spacing-layout-margin', breakpoint);
+  const gutter = resolvedValueForBreakpoint('--pepper-space-theme-spacing-layout-gutter', breakpoint);
+
+  const widthFromPointer = (clientX) => {
+    const track = trackRef.current;
+    if (!track) return width;
+    const rect = track.getBoundingClientRect();
+    const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+    return Math.round(DEMO_MIN_WIDTH + ratio * (DEMO_MAX_WIDTH - DEMO_MIN_WIDTH));
+  };
+
+  const handlePointerDown = (e) => {
+    draggingRef.current = true;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    setWidth(widthFromPointer(e.clientX));
+  };
+  const handlePointerMove = (e) => {
+    if (!draggingRef.current) return;
+    setWidth(widthFromPointer(e.clientX));
+  };
+  const handlePointerUp = () => {
+    draggingRef.current = false;
+  };
+
+  return (
+    <div style={{ marginTop: 32 }}>
+      <h4 style={{ font: 'var(--pepper-typography-heading-h4, var(--pepper-typography-label-lg))', margin: '0 0 8px' }}>
+        Try it: responsive grid
+      </h4>
+      <p style={{ font: 'var(--pepper-typography-body-sm)', color: 'var(--pepper-color-fg-text-secondary)', margin: '0 0 16px' }}>
+        Drag the handle to simulate a narrower viewport. The grid below swaps between the real
+        Desktop / Tablet / Mobile column, margin and gutter tokens the diagrams above show
+        statically, resized live instead of fixed to one breakpoint.
+      </p>
+      <div style={{ font: 'var(--pepper-typography-label-sm)', marginBottom: 12 }}>
+        Simulated viewport · <span style={{ fontFamily: CODE_FONT }}>{width}px</span> ·{' '}
+        <strong style={{ textTransform: 'capitalize' }}>{breakpoint}</strong>
+      </div>
+      <div ref={trackRef} style={{ position: 'relative', width: trackWidth, height: 160 }}>
+        <div
+          style={{
+            position: 'relative',
+            width: width * scale,
+            height: 160,
+            boxSizing: 'border-box',
+            display: 'grid',
+            gridTemplateColumns: `repeat(${columns}, 1fr)`,
+            gap: `calc(${gutter} * ${scale})`,
+            padding: `0 calc(${margin} * ${scale})`,
+            border: '1px solid var(--pepper-color-fg-stroke-subtle)',
+            borderRadius: 8,
+          }}
+        >
+          {Array.from({ length: columns }).map((_, i) => (
+            <div
+              key={i}
+              style={{ height: 160, background: 'var(--pepper-color-bg-surface-brand-subtle)', borderRadius: 2 }}
+            />
+          ))}
+          <div
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerUp}
+            style={{
+              position: 'absolute',
+              right: -8,
+              top: '50%',
+              transform: 'translateY(-50%)',
+              width: 16,
+              height: 48,
+              borderRadius: 4,
+              background: 'var(--pepper-color-fg-stroke-brand-default)',
+              cursor: 'ew-resize',
+              touchAction: 'none',
+            }}
+          />
+        </div>
+      </div>
+      <div style={{ marginTop: 12, display: 'flex', flexDirection: 'column', gap: 4 }}>
+        <div style={{ fontFamily: CODE_FONT, fontSize: 11, color: 'var(--pepper-color-fg-text-secondary)' }}>
+          Margin · {margin}
+        </div>
+        <div style={{ fontFamily: CODE_FONT, fontSize: 11, color: 'var(--pepper-color-fg-text-secondary)' }}>
+          Gutter · {gutter}
+        </div>
+        <div style={{ fontFamily: CODE_FONT, fontSize: 11, color: 'var(--pepper-color-fg-text-secondary)' }}>
+          Column · {columns} stretch
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function BreakpointsShowcase() {
   return (
     <div>
@@ -396,6 +504,7 @@ function BreakpointsShowcase() {
         <GridDiagram breakpoint="tablet" label="Tablet · 768px viewport · 8 columns" />
         <GridDiagram breakpoint="mobile" label="Mobile · 375px viewport · 4 columns" />
       </div>
+      <DraggableGridDemo />
       <ResponsiveTypeDemo />
     </div>
   );
