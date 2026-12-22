@@ -139,10 +139,12 @@ function SyncStatusShowcase() {
           node — needs its real source node found).
         </p>
         <p style={{ margin: '0 0 8px' }}>
-          <strong style={{ color: 'var(--pepper-color-fg-text-system-warning)' }}>Flagged, 2026-12-15:</strong>{' '}
-          Outline: Brand's hover colour is bound in Figma to <code>overlay/state/hover/default</code>,
-          but our CSS value for that shared token (5% opacity) doesn't match Figma's current one (10%
-          opacity) — visually almost identical, but a real token-level fix is scheduled, not done yet.
+          <strong style={{ color: 'var(--pepper-color-fg-text-positive)' }}>Resolved, 2026-12-22:</strong>{' '}
+          Outline: Brand's hover colour uses <code>overlay/state/hover/default</code>, which was stale
+          in both Light (5% opacity, should be 10%) and Dark (10% opacity, should be 15% — and a
+          different colour, white rather than brand blue) relative to Figma's live value. Fixed at the
+          token level in <code>color.css</code> for both modes; this token isn't exported to any other
+          platform format, so nothing else needed updating.
         </p>
         <p style={{ margin: 0 }}>
           Design tokens (Color, Typography, Spacing, etc.) aren't on this page yet — they go through

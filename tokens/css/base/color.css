@@ -1112,7 +1112,7 @@
   --pepper-color-bg-overlay-state-selected-neutral-default: #0a0a0a1a;
   --pepper-color-bg-overlay-state-selected-inverse-default: #ffffff33;
   --pepper-color-bg-overlay-state-selected-neutral-inverse-default: #ffffff33;
-  --pepper-color-bg-overlay-state-hover-default: #0064fa0d;
+  --pepper-color-bg-overlay-state-hover-default: #0064fa1a;
   --pepper-color-bg-overlay-state-hover-neutral-strong: #0a0a0a33;
   --pepper-color-bg-overlay-state-hover-neutral-subtle: #0a0a0a0d;
   --pepper-color-bg-overlay-state-hover-neutral-inverse-subtle: #ffffff1a;
@@ -1321,7 +1321,7 @@
   --pepper-color-bg-overlay-state-selected-neutral-default: #ffffff33;
   --pepper-color-bg-overlay-state-selected-inverse-default: #0064fa1a;
   --pepper-color-bg-overlay-state-selected-neutral-inverse-default: #0a0a0a1a;
-  --pepper-color-bg-overlay-state-hover-default: #ffffff1a;
+  --pepper-color-bg-overlay-state-hover-default: #ffffff26;
   --pepper-color-bg-overlay-state-hover-neutral-strong: #ffffff4d;
   --pepper-color-bg-overlay-state-hover-neutral-subtle: #ffffff1a;
   --pepper-color-bg-overlay-state-hover-neutral-inverse-subtle: #0a0a0a0d;
