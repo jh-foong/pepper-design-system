@@ -992,7 +992,7 @@
   --pepper-color-fg-text-inverse-system-warning: #f54900;
   --pepper-color-fg-text-inverse-system-success: #00a83c;
   --pepper-color-fg-text-inverse-system-error: #fb2c36;
-  --pepper-color-fg-text-inverse-brand-default: #3484fb;
+  --pepper-color-fg-text-inverse-brand-default: #99c1fd;
   --pepper-color-fg-text-inverse-brand-strong: #e6f0ff;
   --pepper-color-fg-text-inverse-brand-secondary-default: #53eafd;
   --pepper-color-fg-text-inverse-brand-secondary-strong: #ecfeff;
@@ -1010,7 +1010,7 @@
   --pepper-color-fg-text-inverse-accent-turquoise-strong: #ecfcf6;
   --pepper-color-fg-text-inverse-accent-cyan-default: #53eafd;
   --pepper-color-fg-text-inverse-accent-cyan-strong: #ecfeff;
-  --pepper-color-fg-text-inverse-accent-blue-default: #3484fb;
+  --pepper-color-fg-text-inverse-accent-blue-default: #99c1fd;
   --pepper-color-fg-text-inverse-accent-blue-strong: #e6f0ff;
   --pepper-color-fg-text-inverse-accent-violet-default: #e3c0f0;
   --pepper-color-fg-text-inverse-accent-violet-strong: #fcf4ff;
@@ -1336,7 +1336,7 @@
   --pepper-color-fg-text-inverse-secondary: #0f1d30;
   --pepper-color-fg-text-inverse-tertiary: #1a2d47;
   --pepper-color-fg-text-inverse-disabled: #000b1c4d;
-  --pepper-color-fg-text-brand-default: #3484fb;
+  --pepper-color-fg-text-brand-default: #99c1fd;
   --pepper-color-fg-text-brand-strong: #e6f0ff;
   --pepper-color-fg-text-brand-secondary-default: #53eafd;
   --pepper-color-fg-text-brand-secondary-strong: #ecfeff;
@@ -1356,11 +1356,11 @@
   --pepper-color-fg-text-inverse-brand-strong: #000061;
   --pepper-color-fg-text-inverse-brand-secondary-default: #00d3f3;
   --pepper-color-fg-text-inverse-brand-secondary-strong: #053345;
-  --pepper-color-fg-text-accent-blue-default: #3484fb;
+  --pepper-color-fg-text-accent-blue-default: #99c1fd;
   --pepper-color-fg-text-accent-blue-strong: #e6f0ff;
   --pepper-color-fg-text-accent-cyan-default: #53eafd;
   --pepper-color-fg-text-accent-cyan-strong: #ecfeff;
-  --pepper-color-fg-text-accent-green-default: #00a63e;
+  --pepper-color-fg-text-accent-green-default: #00a83c;
   --pepper-color-fg-text-accent-green-strong: #05df72;
   --pepper-color-fg-text-accent-lime-default: #d3f1a7;
   --pepper-color-fg-text-accent-lime-strong: #efffd6;
