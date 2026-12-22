@@ -1441,7 +1441,7 @@ class PepperColors {
   /// Dark-mode value: #0a0a0a00
   static const colorFgEffectsGradientSurfacePrimaryNone = Color(0x00ffffff);
 
-  /// Dark-mode value: #3484fb
+  /// Dark-mode value: #99c1fd
   static const colorFgIconAccentBlueDefault = Color(0xff0064fa);
 
   /// Dark-mode value: #e6f0ff
@@ -1501,7 +1501,7 @@ class PepperColors {
   /// Dark-mode value: #fef7c8
   static const colorFgIconAccentYellowStrong = Color(0xff451a03);
 
-  /// Dark-mode value: #3484fb
+  /// Dark-mode value: #99c1fd
   static const colorFgIconBrandDefault = Color(0xff0064fa);
 
   /// Dark-mode value: #53eafd
