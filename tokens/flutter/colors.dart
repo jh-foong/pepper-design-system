@@ -1753,14 +1753,14 @@ class PepperColors {
 
   static const shadowXsColor = Color(0x0d0a0a0a);
 
-  /// Dark-mode value: #ffffff40
+  /// Dark-mode value: #ffffff4d
   static const stateOverlayHoverStrong = Color(0x330a0a0a);
 
   /// Dark-mode value: #ffffff1a
   static const stateOverlayHoverSubtle = Color(0x0d0a0a0a);
 
   /// Dark-mode value: #0a0a0a33
-  static const stateOverlayInverseHoverStrong = Color(0x40ffffff);
+  static const stateOverlayInverseHoverStrong = Color(0x4dffffff);
 
   /// Dark-mode value: #0a0a0a0d
   static const stateOverlayInverseHoverSubtle = Color(0x1affffff);
