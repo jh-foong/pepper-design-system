@@ -1546,7 +1546,7 @@ class PepperColors {
   /// Dark-mode value: #ffffff4d
   static const colorFgStrokeAccentTonalDefault = Color(0x33000000);
 
-  /// Dark-mode value: #3484fb
+  /// Dark-mode value: #99c1fd
   static const colorFgStrokeBrandDefault = Color(0xff0064fa);
 
   /// Dark-mode value: #e6f0ff
