@@ -217,7 +217,7 @@ class PepperCoreColors {
 
   static const colorSystemGreen500 = Color(0xff00c950);
 
-  static const colorSystemGreen600 = Color(0xff00a63e);
+  static const colorSystemGreen600 = Color(0xff00a83c);
 
   static const colorSystemGreen650 = Color(0xff00a83c);
 
@@ -779,47 +779,47 @@ class PepperCoreColors {
 
   static const opacityColorSystemGreenGreen500Opacity95 = Color(0xf200c950);
 
-  static const opacityColorSystemGreenGreen600Opacity0 = Color(0x0000a63e);
+  static const opacityColorSystemGreenGreen600Opacity0 = Color(0x0000a83c);
 
-  static const opacityColorSystemGreenGreen600Opacity10 = Color(0x1a00a63e);
+  static const opacityColorSystemGreenGreen600Opacity10 = Color(0x1a00a83c);
 
-  static const opacityColorSystemGreenGreen600Opacity100 = Color(0xff00a63e);
+  static const opacityColorSystemGreenGreen600Opacity100 = Color(0xff00a83c);
 
-  static const opacityColorSystemGreenGreen600Opacity15 = Color(0x2600a63e);
+  static const opacityColorSystemGreenGreen600Opacity15 = Color(0x2600a83c);
 
-  static const opacityColorSystemGreenGreen600Opacity20 = Color(0x3300a63e);
+  static const opacityColorSystemGreenGreen600Opacity20 = Color(0x3300a83c);
 
-  static const opacityColorSystemGreenGreen600Opacity25 = Color(0x4000a63e);
+  static const opacityColorSystemGreenGreen600Opacity25 = Color(0x4000a83c);
 
-  static const opacityColorSystemGreenGreen600Opacity30 = Color(0x4d00a63e);
+  static const opacityColorSystemGreenGreen600Opacity30 = Color(0x4d00a83c);
 
-  static const opacityColorSystemGreenGreen600Opacity35 = Color(0x5900a63e);
+  static const opacityColorSystemGreenGreen600Opacity35 = Color(0x5900a83c);
 
-  static const opacityColorSystemGreenGreen600Opacity40 = Color(0x6600a63e);
+  static const opacityColorSystemGreenGreen600Opacity40 = Color(0x6600a83c);
 
-  static const opacityColorSystemGreenGreen600Opacity45 = Color(0x7300a63e);
+  static const opacityColorSystemGreenGreen600Opacity45 = Color(0x7300a83c);
 
-  static const opacityColorSystemGreenGreen600Opacity5 = Color(0x0d00a63e);
+  static const opacityColorSystemGreenGreen600Opacity5 = Color(0x0d00a83c);
 
-  static const opacityColorSystemGreenGreen600Opacity50 = Color(0x8000a63e);
+  static const opacityColorSystemGreenGreen600Opacity50 = Color(0x8000a83c);
 
-  static const opacityColorSystemGreenGreen600Opacity55 = Color(0x8c00a63e);
+  static const opacityColorSystemGreenGreen600Opacity55 = Color(0x8c00a83c);
 
-  static const opacityColorSystemGreenGreen600Opacity60 = Color(0x9900a63e);
+  static const opacityColorSystemGreenGreen600Opacity60 = Color(0x9900a83c);
 
-  static const opacityColorSystemGreenGreen600Opacity65 = Color(0xa600a63e);
+  static const opacityColorSystemGreenGreen600Opacity65 = Color(0xa600a83c);
 
-  static const opacityColorSystemGreenGreen600Opacity70 = Color(0xb200a63e);
+  static const opacityColorSystemGreenGreen600Opacity70 = Color(0xb200a83c);
 
-  static const opacityColorSystemGreenGreen600Opacity75 = Color(0xbf00a63e);
+  static const opacityColorSystemGreenGreen600Opacity75 = Color(0xbf00a83c);
 
-  static const opacityColorSystemGreenGreen600Opacity80 = Color(0xcc00a63e);
+  static const opacityColorSystemGreenGreen600Opacity80 = Color(0xcc00a83c);
 
-  static const opacityColorSystemGreenGreen600Opacity85 = Color(0xd900a63e);
+  static const opacityColorSystemGreenGreen600Opacity85 = Color(0xd900a83c);
 
-  static const opacityColorSystemGreenGreen600Opacity90 = Color(0xe500a63e);
+  static const opacityColorSystemGreenGreen600Opacity90 = Color(0xe500a83c);
 
-  static const opacityColorSystemGreenGreen600Opacity95 = Color(0xf200a63e);
+  static const opacityColorSystemGreenGreen600Opacity95 = Color(0xf200a83c);
 
   static const opacityColorSystemGreenGreen700Opacity0 = Color(0x00008236);
 
@@ -1146,7 +1146,7 @@ class PepperColors {
   static const colorBgSurfaceAccentCyanSubtle = Color(0xffcefafe);
 
   /// Dark-mode value: #00c950
-  static const colorBgSurfaceAccentGreenStrong = Color(0xff00a63e);
+  static const colorBgSurfaceAccentGreenStrong = Color(0xff00a83c);
 
   /// Dark-mode value: #032e15
   static const colorBgSurfaceAccentGreenSubtle = Color(0xffdcfce7);
@@ -1235,7 +1235,7 @@ class PepperColors {
   /// Dark-mode value: #cefafe
   static const colorBgSurfaceInverseAccentCyanSubtle = Color(0xff053345);
 
-  /// Dark-mode value: #00a63e
+  /// Dark-mode value: #00a83c
   static const colorBgSurfaceInverseAccentGreenStrong = Color(0xff00c950);
 
   /// Dark-mode value: #dcfce7
@@ -1389,7 +1389,7 @@ class PepperColors {
   /// Dark-mode value: #0a0a0a00
   static const colorBgSurfaceTransparent = Color(0x00ffffff);
 
-  /// Dark-mode value: #00a63e33
+  /// Dark-mode value: #00a83c33
   static const colorComponentBuysellButtonBgBuyBlur = Color(0x33008236);
 
   /// Dark-mode value: #00c950
@@ -1453,7 +1453,7 @@ class PepperColors {
   /// Dark-mode value: #ecfeff
   static const colorFgIconAccentCyanStrong = Color(0xff007595);
 
-  /// Dark-mode value: #00a63e
+  /// Dark-mode value: #00a83c
   static const colorFgIconAccentGreenDefault = Color(0xff008236);
 
   /// Dark-mode value: #05df72
@@ -1525,7 +1525,7 @@ class PepperColors {
   /// Dark-mode value: #fb2c36
   static const colorFgIconNegative = Color(0xffe7000b);
 
-  /// Dark-mode value: #00a63e
+  /// Dark-mode value: #00a83c
   static const colorFgIconPositive = Color(0xff008236);
 
   /// Dark-mode value: #ffffff
@@ -1537,7 +1537,7 @@ class PepperColors {
   /// Dark-mode value: #fb2c36
   static const colorFgIconSystemError = Color(0xffe7000b);
 
-  /// Dark-mode value: #00a63e
+  /// Dark-mode value: #00a83c
   static const colorFgIconSystemSuccess = Color(0xff008236);
 
   /// Dark-mode value: #f54900
@@ -1669,7 +1669,7 @@ class PepperColors {
   /// Dark-mode value: #fb2c36
   static const colorFgTextNegative = Color(0xffe7000b);
 
-  /// Dark-mode value: #00a63e
+  /// Dark-mode value: #00a83c
   static const colorFgTextPositive = Color(0xff008236);
 
   /// Dark-mode value: #ffffff
@@ -1681,7 +1681,7 @@ class PepperColors {
   /// Dark-mode value: #fb2c36
   static const colorFgTextSystemError = Color(0xffe7000b);
 
-  /// Dark-mode value: #00a63e
+  /// Dark-mode value: #00a83c
   static const colorFgTextSystemSuccess = Color(0xff008236);
 
   /// Dark-mode value: #f54900
