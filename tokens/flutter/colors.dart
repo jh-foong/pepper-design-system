@@ -1585,7 +1585,7 @@ class PepperColors {
   /// Dark-mode value: #fb2c36
   static const colorFgStrokeSystemError = Color(0xffe7000b);
 
-  /// Dark-mode value: #3484fb
+  /// Dark-mode value: #99c1fd
   static const colorFgTextAccentBlueDefault = Color(0xff0064fa);
 
   /// Dark-mode value: #e6f0ff
@@ -1597,7 +1597,7 @@ class PepperColors {
   /// Dark-mode value: #ecfeff
   static const colorFgTextAccentCyanStrong = Color(0xff007595);
 
-  /// Dark-mode value: #00a63e
+  /// Dark-mode value: #00a83c
   static const colorFgTextAccentGreenDefault = Color(0xff008236);
 
   /// Dark-mode value: #05df72
@@ -1645,7 +1645,7 @@ class PepperColors {
   /// Dark-mode value: #fef7c8
   static const colorFgTextAccentYellowStrong = Color(0xff451a03);
 
-  /// Dark-mode value: #3484fb
+  /// Dark-mode value: #99c1fd
   static const colorFgTextBrandDefault = Color(0xff0064fa);
 
   /// Dark-mode value: #53eafd
