@@ -969,7 +969,7 @@
   --pepper-core-shadow-xs-color: #0a0a0a0d;
   --pepper-state-overlay-hover-strong: #0a0a0a33;
   --pepper-state-overlay-hover-subtle: #0a0a0a0d;
-  --pepper-state-overlay-inverse-hover-strong: #ffffff40;
+  --pepper-state-overlay-inverse-hover-strong: #ffffff4d;
   --pepper-state-overlay-inverse-hover-subtle: #ffffff1a;
   /* New in v2.2.0 — tertiary, selected, market, tonal-muted, effects, accent-hover, overlay-state, static */
   --pepper-color-fg-text-tertiary: #737373;
@@ -1500,7 +1500,7 @@
   --pepper-color-fg-effects-gradient-surface-elevated-full: #142238;
   --pepper-color-fg-effects-gradient-surface-elevated-none: #14223800;
   --pepper-color-fg-effects-gradient-surface-sunken-full: #000b1c;
-  --pepper-color-fg-effects-gradient-surface-sunken-none: #050f2200;
+  --pepper-color-fg-effects-gradient-surface-sunken-none: #000b1c00;
   --pepper-color-fg-effects-gradient-surface-inverse-primary-full: #ffffff;
   --pepper-color-fg-effects-gradient-surface-inverse-primary-none: #ffffff00;
   --pepper-color-fg-effects-gradient-surface-accent-green-full: #00c950;
@@ -1517,7 +1517,7 @@
   --pepper-color-component-buysell-button-bg-sell-default: #fb2c36;
   --pepper-color-component-buysell-button-bg-sell-hover: #ff6467;
   /* State overlays */
-  --pepper-state-overlay-hover-strong: #ffffff40;
+  --pepper-state-overlay-hover-strong: #ffffff4d;
   --pepper-state-overlay-hover-subtle: #ffffff1a;
   --pepper-state-overlay-inverse-hover-strong: #0a0a0a33;
   --pepper-state-overlay-inverse-hover-subtle: #0a0a0a0d;
