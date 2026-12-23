@@ -1218,7 +1218,7 @@ class PepperColors {
   static const colorBgSurfaceBrandSubtleHover = Color(0xff99c1fd);
 
   /// Dark-mode value: #ffffff33
-  static const colorBgSurfaceDisabled = Color(0x050a0a0a);
+  static const colorBgSurfaceDisabled = Color(0x080a0a0a);
 
   /// Dark-mode value: #262626
   static const colorBgSurfaceElevated = Color(0xffffffff);

@@ -447,7 +447,7 @@ colors:
   color-fg-icon-system-warning: "#ca3500"
   color-fg-stroke-system-error: "#e7000b"
   color-bg-surface-secondary: "#f5f5f5"
-  color-bg-surface-disabled: "#0a0a0a05"
+  color-bg-surface-disabled: "#0a0a0a08"
   color-bg-surface-transparent: "#ffffff00"
   color-bg-surface-inverse-transparent: "#0a0a0a00"
   color-bg-surface-inverse-disabled: "#ffffff0d"
@@ -1598,7 +1598,7 @@ spacing:
   gap-md: 16px
   gap-xl: 24px
   gap-4xl: 48px
-  color-bg-overlay-state-disabled: 2px
+  color-bg-overlay-state-disabled: 3px
   color-bg-overlay-state-loading: 5px
   inset-lg: 20px
   gap-3xs: 2px
@@ -1772,7 +1772,7 @@ themes:
       color-fg-icon-system-warning: "#ca3500"
       color-fg-stroke-system-error: "#e7000b"
       color-bg-surface-secondary: "#f5f5f5"
-      color-bg-surface-disabled: "#0a0a0a05"
+      color-bg-surface-disabled: "#0a0a0a08"
       color-bg-surface-transparent: "#ffffff00"
       color-bg-surface-inverse-transparent: "#0a0a0a00"
       color-bg-surface-inverse-disabled: "#ffffff0d"
@@ -2059,7 +2059,7 @@ themes:
       color-bg-surface-market-closed: "#1a2d47"
       color-bg-surface-market-stale: "#0a0a0a1a"
     spacing:
-      color-bg-overlay-state-disabled: 2px
+      color-bg-overlay-state-disabled: 3px
       color-bg-overlay-state-loading: 5px
       color-fg-state-disabled: 20px
       color-fg-state-inverse-disabled: 30px
@@ -2154,7 +2154,7 @@ themes:
       color-bg-surface-disabled: "#ffffff0d"
       color-bg-surface-transparent: "#0a0a0a00"
       color-bg-surface-inverse-transparent: "#ffffff00"
-      color-bg-surface-inverse-disabled: "#0a0a0a05"
+      color-bg-surface-inverse-disabled: "#0a0a0a08"
       color-bg-surface-negative: "#e7000b"
       color-bg-surface-positive: "#00a83c"
       color-bg-surface-negative-hover: "#fb2c36"

@@ -141,7 +141,7 @@
   --pepper-core-opacity-color-brand-crypto-orange-600-opacity-35: #ff500059;
   --pepper-core-opacity-color-brand-crypto-orange-600-opacity-40: #ff500066;
   --pepper-core-opacity-color-brand-crypto-orange-600-opacity-45: #ff500073;
-  --pepper-core-opacity-color-brand-crypto-orange-600-opacity-2: #ff500005;
+  --pepper-core-opacity-color-brand-crypto-orange-600-opacity-3: #ff500008;
   --pepper-core-opacity-color-brand-crypto-orange-600-opacity-5: #ff50000d;
   --pepper-core-opacity-color-brand-crypto-orange-600-opacity-50: #ff500080;
   --pepper-core-opacity-color-brand-crypto-orange-600-opacity-55: #ff50008c;
@@ -163,7 +163,7 @@
   --pepper-core-opacity-color-brand-primary-blue-100-opacity-35: #99c1fd59;
   --pepper-core-opacity-color-brand-primary-blue-100-opacity-40: #99c1fd66;
   --pepper-core-opacity-color-brand-primary-blue-100-opacity-45: #99c1fd73;
-  --pepper-core-opacity-color-brand-primary-blue-100-opacity-2: #99c1fd05;
+  --pepper-core-opacity-color-brand-primary-blue-100-opacity-3: #99c1fd08;
   --pepper-core-opacity-color-brand-primary-blue-100-opacity-5: #99c1fd0d;
   --pepper-core-opacity-color-brand-primary-blue-100-opacity-50: #99c1fd80;
   --pepper-core-opacity-color-brand-primary-blue-100-opacity-55: #99c1fd8c;
@@ -185,7 +185,7 @@
   --pepper-core-opacity-color-brand-primary-blue-300-opacity-35: #3484fb59;
   --pepper-core-opacity-color-brand-primary-blue-300-opacity-40: #3484fb66;
   --pepper-core-opacity-color-brand-primary-blue-300-opacity-45: #3484fb73;
-  --pepper-core-opacity-color-brand-primary-blue-300-opacity-2: #3484fb05;
+  --pepper-core-opacity-color-brand-primary-blue-300-opacity-3: #3484fb08;
   --pepper-core-opacity-color-brand-primary-blue-300-opacity-5: #3484fb0d;
   --pepper-core-opacity-color-brand-primary-blue-300-opacity-50: #3484fb80;
   --pepper-core-opacity-color-brand-primary-blue-300-opacity-55: #3484fb8c;
@@ -207,7 +207,7 @@
   --pepper-core-opacity-color-brand-primary-blue-400-opacity-35: #0064fa59;
   --pepper-core-opacity-color-brand-primary-blue-400-opacity-40: #0064fa66;
   --pepper-core-opacity-color-brand-primary-blue-400-opacity-45: #0064fa73;
-  --pepper-core-opacity-color-brand-primary-blue-400-opacity-2: #0064fa05;
+  --pepper-core-opacity-color-brand-primary-blue-400-opacity-3: #0064fa08;
   --pepper-core-opacity-color-brand-primary-blue-400-opacity-5: #0064fa0d;
   --pepper-core-opacity-color-brand-primary-blue-400-opacity-50: #0064fa80;
   --pepper-core-opacity-color-brand-primary-blue-400-opacity-55: #0064fa8c;
@@ -229,7 +229,7 @@
   --pepper-core-opacity-color-brand-secondary-cyan-400-opacity-35: #00d3f359;
   --pepper-core-opacity-color-brand-secondary-cyan-400-opacity-40: #00d3f366;
   --pepper-core-opacity-color-brand-secondary-cyan-400-opacity-45: #00d3f373;
-  --pepper-core-opacity-color-brand-secondary-cyan-400-opacity-2: #00d3f305;
+  --pepper-core-opacity-color-brand-secondary-cyan-400-opacity-3: #00d3f308;
   --pepper-core-opacity-color-brand-secondary-cyan-400-opacity-5: #00d3f30d;
   --pepper-core-opacity-color-brand-secondary-cyan-400-opacity-50: #00d3f380;
   --pepper-core-opacity-color-brand-secondary-cyan-400-opacity-55: #00d3f38c;
@@ -272,7 +272,7 @@
   --pepper-core-opacity-color-neutral-neutral-100-opacity-35: #f5f5f559;
   --pepper-core-opacity-color-neutral-neutral-100-opacity-40: #f5f5f566;
   --pepper-core-opacity-color-neutral-neutral-100-opacity-45: #f5f5f573;
-  --pepper-core-opacity-color-neutral-neutral-100-opacity-2: #f5f5f505;
+  --pepper-core-opacity-color-neutral-neutral-100-opacity-3: #f5f5f508;
   --pepper-core-opacity-color-neutral-neutral-100-opacity-5: #f5f5f50d;
   --pepper-core-opacity-color-neutral-neutral-100-opacity-50: #f5f5f580;
   --pepper-core-opacity-color-neutral-neutral-100-opacity-55: #f5f5f58c;
@@ -294,7 +294,7 @@
   --pepper-core-opacity-color-neutral-neutral-800-opacity-35: #26262659;
   --pepper-core-opacity-color-neutral-neutral-800-opacity-40: #26262666;
   --pepper-core-opacity-color-neutral-neutral-800-opacity-45: #26262673;
-  --pepper-core-opacity-color-neutral-neutral-800-opacity-2: #26262605;
+  --pepper-core-opacity-color-neutral-neutral-800-opacity-3: #26262608;
   --pepper-core-opacity-color-neutral-neutral-800-opacity-5: #2626260d;
   --pepper-core-opacity-color-neutral-neutral-800-opacity-50: #26262680;
   --pepper-core-opacity-color-neutral-neutral-800-opacity-55: #2626268c;
@@ -316,7 +316,7 @@
   --pepper-core-opacity-color-neutral-neutral-950-opacity-35: #0a0a0a59;
   --pepper-core-opacity-color-neutral-neutral-950-opacity-40: #0a0a0a66;
   --pepper-core-opacity-color-neutral-neutral-950-opacity-45: #0a0a0a73;
-  --pepper-core-opacity-color-neutral-neutral-950-opacity-2: #0a0a0a05;
+  --pepper-core-opacity-color-neutral-neutral-950-opacity-3: #0a0a0a08;
   --pepper-core-opacity-color-neutral-neutral-950-opacity-5: #0a0a0a0d;
   --pepper-core-opacity-color-neutral-neutral-950-opacity-50: #0a0a0a80;
   --pepper-core-opacity-color-neutral-neutral-950-opacity-55: #0a0a0a8c;
@@ -338,7 +338,7 @@
   --pepper-core-opacity-color-neutral-white-opacity-35: #ffffff59;
   --pepper-core-opacity-color-neutral-white-opacity-40: #ffffff66;
   --pepper-core-opacity-color-neutral-white-opacity-45: #ffffff73;
-  --pepper-core-opacity-color-neutral-white-opacity-2: #ffffff05;
+  --pepper-core-opacity-color-neutral-white-opacity-3: #ffffff08;
   --pepper-core-opacity-color-neutral-white-opacity-5: #ffffff0d;
   --pepper-core-opacity-color-neutral-white-opacity-50: #ffffff80;
   --pepper-core-opacity-color-neutral-white-opacity-55: #ffffff8c;
@@ -360,7 +360,7 @@
   --pepper-core-opacity-color-system-green-green-100-opacity-35: #dcfce759;
   --pepper-core-opacity-color-system-green-green-100-opacity-40: #dcfce766;
   --pepper-core-opacity-color-system-green-green-100-opacity-45: #dcfce773;
-  --pepper-core-opacity-color-system-green-green-100-opacity-2: #dcfce705;
+  --pepper-core-opacity-color-system-green-green-100-opacity-3: #dcfce708;
   --pepper-core-opacity-color-system-green-green-100-opacity-5: #dcfce70d;
   --pepper-core-opacity-color-system-green-green-100-opacity-50: #dcfce780;
   --pepper-core-opacity-color-system-green-green-100-opacity-55: #dcfce78c;
@@ -382,7 +382,7 @@
   --pepper-core-opacity-color-system-green-green-500-opacity-35: #00c95059;
   --pepper-core-opacity-color-system-green-green-500-opacity-40: #00c95066;
   --pepper-core-opacity-color-system-green-green-500-opacity-45: #00c95073;
-  --pepper-core-opacity-color-system-green-green-500-opacity-2: #00c95005;
+  --pepper-core-opacity-color-system-green-green-500-opacity-3: #00c95008;
   --pepper-core-opacity-color-system-green-green-500-opacity-5: #00c9500d;
   --pepper-core-opacity-color-system-green-green-500-opacity-50: #00c95080;
   --pepper-core-opacity-color-system-green-green-500-opacity-55: #00c9508c;
@@ -404,7 +404,7 @@
   --pepper-core-opacity-color-system-green-green-600-opacity-35: #00a83c59;
   --pepper-core-opacity-color-system-green-green-600-opacity-40: #00a83c66;
   --pepper-core-opacity-color-system-green-green-600-opacity-45: #00a83c73;
-  --pepper-core-opacity-color-system-green-green-600-opacity-2: #00a83c05;
+  --pepper-core-opacity-color-system-green-green-600-opacity-3: #00a83c08;
   --pepper-core-opacity-color-system-green-green-600-opacity-5: #00a83c0d;
   --pepper-core-opacity-color-system-green-green-600-opacity-50: #00a83c80;
   --pepper-core-opacity-color-system-green-green-600-opacity-55: #00a83c8c;
@@ -426,7 +426,7 @@
   --pepper-core-opacity-color-system-green-green-700-opacity-35: #00823659;
   --pepper-core-opacity-color-system-green-green-700-opacity-40: #00823666;
   --pepper-core-opacity-color-system-green-green-700-opacity-45: #00823673;
-  --pepper-core-opacity-color-system-green-green-700-opacity-2: #00823605;
+  --pepper-core-opacity-color-system-green-green-700-opacity-3: #00823608;
   --pepper-core-opacity-color-system-green-green-700-opacity-5: #0082360d;
   --pepper-core-opacity-color-system-green-green-700-opacity-50: #00823680;
   --pepper-core-opacity-color-system-green-green-700-opacity-55: #0082368c;
@@ -448,7 +448,7 @@
   --pepper-core-opacity-color-system-orange-orange-100-opacity-35: #ffedd459;
   --pepper-core-opacity-color-system-orange-orange-100-opacity-40: #ffedd466;
   --pepper-core-opacity-color-system-orange-orange-100-opacity-45: #ffedd473;
-  --pepper-core-opacity-color-system-orange-orange-100-opacity-2: #ffedd405;
+  --pepper-core-opacity-color-system-orange-orange-100-opacity-3: #ffedd408;
   --pepper-core-opacity-color-system-orange-orange-100-opacity-5: #ffedd40d;
   --pepper-core-opacity-color-system-orange-orange-100-opacity-50: #ffedd480;
   --pepper-core-opacity-color-system-orange-orange-100-opacity-55: #ffedd48c;
@@ -470,7 +470,7 @@
   --pepper-core-opacity-color-system-orange-orange-300-opacity-35: #ffb86a59;
   --pepper-core-opacity-color-system-orange-orange-300-opacity-40: #ffb86a66;
   --pepper-core-opacity-color-system-orange-orange-300-opacity-45: #ffb86a73;
-  --pepper-core-opacity-color-system-orange-orange-300-opacity-2: #ffb86a05;
+  --pepper-core-opacity-color-system-orange-orange-300-opacity-3: #ffb86a08;
   --pepper-core-opacity-color-system-orange-orange-300-opacity-5: #ffb86a0d;
   --pepper-core-opacity-color-system-orange-orange-300-opacity-50: #ffb86a80;
   --pepper-core-opacity-color-system-orange-orange-300-opacity-55: #ffb86a8c;
@@ -492,7 +492,7 @@
   --pepper-core-opacity-color-system-orange-orange-400-opacity-35: #ff890459;
   --pepper-core-opacity-color-system-orange-orange-400-opacity-40: #ff890466;
   --pepper-core-opacity-color-system-orange-orange-400-opacity-45: #ff890473;
-  --pepper-core-opacity-color-system-orange-orange-400-opacity-2: #ff890405;
+  --pepper-core-opacity-color-system-orange-orange-400-opacity-3: #ff890408;
   --pepper-core-opacity-color-system-orange-orange-400-opacity-5: #ff89040d;
   --pepper-core-opacity-color-system-orange-orange-400-opacity-50: #ff890480;
   --pepper-core-opacity-color-system-orange-orange-400-opacity-55: #ff89048c;
@@ -514,7 +514,7 @@
   --pepper-core-opacity-color-system-red-red-100-opacity-35: #ffe2e259;
   --pepper-core-opacity-color-system-red-red-100-opacity-40: #ffe2e266;
   --pepper-core-opacity-color-system-red-red-100-opacity-45: #ffe2e273;
-  --pepper-core-opacity-color-system-red-red-100-opacity-2: #ffe2e205;
+  --pepper-core-opacity-color-system-red-red-100-opacity-3: #ffe2e208;
   --pepper-core-opacity-color-system-red-red-100-opacity-5: #ffe2e20d;
   --pepper-core-opacity-color-system-red-red-100-opacity-50: #ffe2e280;
   --pepper-core-opacity-color-system-red-red-100-opacity-55: #ffe2e28c;
@@ -536,7 +536,7 @@
   --pepper-core-opacity-color-system-red-red-500-opacity-35: #fb2c3659;
   --pepper-core-opacity-color-system-red-red-500-opacity-40: #fb2c3666;
   --pepper-core-opacity-color-system-red-red-500-opacity-45: #fb2c3673;
-  --pepper-core-opacity-color-system-red-red-500-opacity-2: #fb2c3605;
+  --pepper-core-opacity-color-system-red-red-500-opacity-3: #fb2c3608;
   --pepper-core-opacity-color-system-red-red-500-opacity-5: #fb2c360d;
   --pepper-core-opacity-color-system-red-red-500-opacity-50: #fb2c3680;
   --pepper-core-opacity-color-system-red-red-500-opacity-55: #fb2c368c;
@@ -558,7 +558,7 @@
   --pepper-core-opacity-color-system-red-red-600-opacity-35: #e7000b59;
   --pepper-core-opacity-color-system-red-red-600-opacity-40: #e7000b66;
   --pepper-core-opacity-color-system-red-red-600-opacity-45: #e7000b73;
-  --pepper-core-opacity-color-system-red-red-600-opacity-2: #e7000b05;
+  --pepper-core-opacity-color-system-red-red-600-opacity-3: #e7000b08;
   --pepper-core-opacity-color-system-red-red-600-opacity-5: #e7000b0d;
   --pepper-core-opacity-color-system-red-red-600-opacity-50: #e7000b80;
   --pepper-core-opacity-color-system-red-red-600-opacity-55: #e7000b8c;
@@ -571,7 +571,7 @@
   --pepper-core-opacity-color-system-red-red-600-opacity-90: #e7000be5;
   --pepper-core-opacity-color-system-red-red-600-opacity-95: #e7000bf2;
   --pepper-core-opacity-color-system-red-red-650-opacity-0: #d4000a00;
-  --pepper-core-opacity-color-system-red-red-650-opacity-2: #d4000a05;
+  --pepper-core-opacity-color-system-red-red-650-opacity-3: #d4000a08;
   --pepper-core-opacity-color-system-red-red-650-opacity-5: #d4000a0d;
   --pepper-core-opacity-color-system-red-red-650-opacity-10: #d4000a1a;
   --pepper-core-opacity-color-system-red-red-650-opacity-15: #d4000a26;
@@ -593,7 +593,7 @@
   --pepper-core-opacity-color-system-red-red-650-opacity-95: #d4000af2;
   --pepper-core-opacity-color-system-red-red-650-opacity-100: #d4000a;
   --pepper-core-opacity-color-system-green-green-650-opacity-0: #00953a00;
-  --pepper-core-opacity-color-system-green-green-650-opacity-2: #00953a05;
+  --pepper-core-opacity-color-system-green-green-650-opacity-3: #00953a08;
   --pepper-core-opacity-color-system-green-green-650-opacity-5: #00953a0d;
   --pepper-core-opacity-color-system-green-green-650-opacity-10: #00953a1a;
   --pepper-core-opacity-color-system-green-green-650-opacity-15: #00953a26;
@@ -630,7 +630,7 @@
   --pepper-core-color-midnight-900: #050f22;
   --pepper-core-color-midnight-950: #000b1c;
   --pepper-core-opacity-color-midnight-midnight-900-opacity-0: #050f2200;
-  --pepper-core-opacity-color-midnight-midnight-900-opacity-2: #050f2205;
+  --pepper-core-opacity-color-midnight-midnight-900-opacity-3: #050f2208;
   --pepper-core-opacity-color-midnight-midnight-900-opacity-5: #050f220d;
   --pepper-core-opacity-color-midnight-midnight-900-opacity-10: #050f221a;
   --pepper-core-opacity-color-midnight-midnight-900-opacity-15: #050f2226;
@@ -652,7 +652,7 @@
   --pepper-core-opacity-color-midnight-midnight-900-opacity-95: #050f22f2;
   --pepper-core-opacity-color-midnight-midnight-900-opacity-100: #050f22;
   --pepper-core-opacity-color-midnight-midnight-800-opacity-0: #0f1d3000;
-  --pepper-core-opacity-color-midnight-midnight-800-opacity-2: #0f1d3005;
+  --pepper-core-opacity-color-midnight-midnight-800-opacity-3: #0f1d3008;
   --pepper-core-opacity-color-midnight-midnight-800-opacity-5: #0f1d300d;
   --pepper-core-opacity-color-midnight-midnight-800-opacity-10: #0f1d301a;
   --pepper-core-opacity-color-midnight-midnight-800-opacity-15: #0f1d3026;
@@ -674,7 +674,7 @@
   --pepper-core-opacity-color-midnight-midnight-800-opacity-95: #0f1d30f2;
   --pepper-core-opacity-color-midnight-midnight-800-opacity-100: #0f1d30;
   --pepper-core-opacity-color-midnight-midnight-750-opacity-0: #14223800;
-  --pepper-core-opacity-color-midnight-midnight-750-opacity-2: #14223805;
+  --pepper-core-opacity-color-midnight-midnight-750-opacity-3: #14223808;
   --pepper-core-opacity-color-midnight-midnight-750-opacity-5: #1422380d;
   --pepper-core-opacity-color-midnight-midnight-750-opacity-10: #1422381a;
   --pepper-core-opacity-color-midnight-midnight-750-opacity-15: #14223826;
@@ -696,7 +696,7 @@
   --pepper-core-opacity-color-midnight-midnight-750-opacity-95: #142238f2;
   --pepper-core-opacity-color-midnight-midnight-750-opacity-100: #142238;
   --pepper-core-opacity-color-midnight-midnight-950-opacity-0: #000b1c00;
-  --pepper-core-opacity-color-midnight-midnight-950-opacity-2: #000b1c05;
+  --pepper-core-opacity-color-midnight-midnight-950-opacity-3: #000b1c08;
   --pepper-core-opacity-color-midnight-midnight-950-opacity-5: #000b1c0d;
   --pepper-core-opacity-color-midnight-midnight-950-opacity-10: #000b1c1a;
   --pepper-core-opacity-color-midnight-midnight-950-opacity-15: #000b1c26;
@@ -718,7 +718,7 @@
   --pepper-core-opacity-color-midnight-midnight-950-opacity-95: #000b1cf2;
   --pepper-core-opacity-color-midnight-midnight-950-opacity-100: #000b1c;
   --pepper-core-opacity-color-neutral-neutral-900-opacity-0: #17171700;
-  --pepper-core-opacity-color-neutral-neutral-900-opacity-2: #17171705;
+  --pepper-core-opacity-color-neutral-neutral-900-opacity-3: #17171708;
   --pepper-core-opacity-color-neutral-neutral-900-opacity-5: #1717170d;
   --pepper-core-opacity-color-neutral-neutral-900-opacity-10: #1717171a;
   --pepper-core-opacity-color-neutral-neutral-900-opacity-15: #17171726;
@@ -740,7 +740,7 @@
   --pepper-core-opacity-color-neutral-neutral-900-opacity-95: #171717f2;
   --pepper-core-opacity-color-neutral-neutral-900-opacity-100: #171717;
   --pepper-core-opacity-color-neutral-neutral-750-opacity-0: #30303000;
-  --pepper-core-opacity-color-neutral-neutral-750-opacity-2: #30303005;
+  --pepper-core-opacity-color-neutral-neutral-750-opacity-3: #30303008;
   --pepper-core-opacity-color-neutral-neutral-750-opacity-5: #3030300d;
   --pepper-core-opacity-color-neutral-neutral-750-opacity-10: #3030301a;
   --pepper-core-opacity-color-neutral-neutral-750-opacity-15: #30303026;
@@ -800,7 +800,7 @@
   --pepper-color-bg-surface-brand-secondary-hover: #00b8db;
   --pepper-color-bg-surface-brand-subtle: #e6f0ff;
   --pepper-color-bg-surface-brand-subtle-hover: #99c1fd;
-  --pepper-color-bg-surface-disabled: #0a0a0a05;
+  --pepper-color-bg-surface-disabled: #0a0a0a08;
   --pepper-color-bg-surface-elevated: #ffffff;
   --pepper-color-bg-surface-inverse-accent-blue-strong: #3484fb;
   --pepper-color-bg-surface-inverse-accent-blue-subtle: #000061;
@@ -1226,7 +1226,7 @@
   --pepper-color-bg-surface-inverse-sunken: #0f1d30;
   --pepper-color-bg-surface-inverse-primary-hover: #e2e2e6;
   --pepper-color-bg-surface-inverse-secondary-hover: #b9b9bc;
-  --pepper-color-bg-surface-inverse-disabled: #0a0a0a05;
+  --pepper-color-bg-surface-inverse-disabled: #0a0a0a08;
   --pepper-color-bg-surface-inverse-transparent: #ffffff00;
   --pepper-color-bg-surface-brand-subtle: #000061;
   --pepper-color-bg-surface-brand-subtle-hover: #000094;

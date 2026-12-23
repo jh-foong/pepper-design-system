@@ -569,7 +569,7 @@
     <color name="color_semantic_color_background_surface_brand_secondary_hover">#FF00B8DB</color>
     <color name="color_semantic_color_background_surface_brand_subtle">#FFE6F0FF</color>
     <color name="color_semantic_color_background_surface_brand_subtle_hover">#FF99C1FD</color>
-    <color name="color_semantic_color_background_surface_disabled">#050A0A0A</color>
+    <color name="color_semantic_color_background_surface_disabled">#080A0A0A</color>
     <color name="color_semantic_color_background_surface_elevated">#FFFFFFFF</color>
     <color name="color_semantic_color_background_surface_inverse_accent_blue_strong">#FF3484FB</color>
     <color name="color_semantic_color_background_surface_inverse_accent_blue_subtle">#FF000061</color>

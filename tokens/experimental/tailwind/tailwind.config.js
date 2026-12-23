@@ -574,7 +574,7 @@ module.exports = {
         "pepper-core-semantic-color-background-surface-brand-secondary-hover": "#00b8db",
         "pepper-core-semantic-color-background-surface-brand-subtle": "#e6f0ff",
         "pepper-core-semantic-color-background-surface-brand-subtle-hover": "#99c1fd",
-        "pepper-core-semantic-color-background-surface-disabled": "#0a0a0a05",
+        "pepper-core-semantic-color-background-surface-disabled": "#0a0a0a08",
         "pepper-core-semantic-color-background-surface-elevated": "#ffffff",
         "pepper-core-semantic-color-background-surface-inverse-accent-blue-strong": "#3484fb",
         "pepper-core-semantic-color-background-surface-inverse-accent-blue-subtle": "#000061",

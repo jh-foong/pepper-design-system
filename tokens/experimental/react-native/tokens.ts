@@ -801,7 +801,7 @@ export const color = {
               hover: "#99c1fd",
             },
           },
-          disabled: "#0a0a0a05",
+          disabled: "#0a0a0a08",
           elevated: "#ffffff",
           inverse: {
             accent: {

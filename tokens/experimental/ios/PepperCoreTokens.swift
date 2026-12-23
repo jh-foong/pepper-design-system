@@ -573,7 +573,7 @@ public enum PepperCoreColor {
     public static let semanticColorBackgroundSurfaceBrandSecondaryHover = UIColor(red: 0x00/255.0, green: 0xb8/255.0, blue: 0xdb/255.0, alpha: 1.0)
     public static let semanticColorBackgroundSurfaceBrandSubtle = UIColor(red: 0xe6/255.0, green: 0xf0/255.0, blue: 0xff/255.0, alpha: 1.0)
     public static let semanticColorBackgroundSurfaceBrandSubtleHover = UIColor(red: 0x99/255.0, green: 0xc1/255.0, blue: 0xfd/255.0, alpha: 1.0)
-    public static let semanticColorBackgroundSurfaceDisabled = UIColor(red: 0x0a/255.0, green: 0x0a/255.0, blue: 0x0a/255.0, alpha: 0x05/255.0)
+    public static let semanticColorBackgroundSurfaceDisabled = UIColor(red: 0x0a/255.0, green: 0x0a/255.0, blue: 0x0a/255.0, alpha: 0x08/255.0)
     public static let semanticColorBackgroundSurfaceElevated = UIColor(red: 0xff/255.0, green: 0xff/255.0, blue: 0xff/255.0, alpha: 1.0)
     public static let semanticColorBackgroundSurfaceInverseAccentBlueStrong = UIColor(red: 0x34/255.0, green: 0x84/255.0, blue: 0xfb/255.0, alpha: 1.0)
     public static let semanticColorBackgroundSurfaceInverseAccentBlueSubtle = UIColor(red: 0x00/255.0, green: 0x00/255.0, blue: 0x61/255.0, alpha: 1.0)
