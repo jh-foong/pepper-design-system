@@ -12,6 +12,7 @@
      PRIMITIVES — raw opacity scale (0 to 1)
      ============================================================ */
   --pepper-core-opacity-values-0: 0;
+  --pepper-core-opacity-values-2: 0.02;
   --pepper-core-opacity-values-5: 0.05;
   --pepper-core-opacity-values-10: 0.1;
   --pepper-core-opacity-values-15: 0.15;

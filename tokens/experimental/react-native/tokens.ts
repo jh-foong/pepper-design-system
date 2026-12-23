@@ -801,7 +801,7 @@ export const color = {
               hover: "#99c1fd",
             },
           },
-          disabled: "#0a0a0a1a",
+          disabled: "#0a0a0a05",
           elevated: "#ffffff",
           inverse: {
             accent: {
@@ -868,7 +868,7 @@ export const color = {
                 hover: "#000094",
               },
             },
-            disabled: "#ffffff33",
+            disabled: "#ffffff0d",
             elevated: "#0a0a0a",
             negative: {
               _value: "#fb2c36",

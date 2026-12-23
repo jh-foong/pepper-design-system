@@ -17,7 +17,7 @@ colors:
   color-fg-text-secondary: "#525252"
   color-bg-surface-system-error: "#ffe2e2"
   color-fg-text-brand-default: "#0064fa"
-  color-fg-text-disabled: "#0a0a0a4d"
+  color-fg-text-disabled: "#0a0a0a33"
   color-bg-surface-system-warning: "#ffedd4"
   color-fg-text-primary: "#0a0a0a"
   color-fg-text-brand-strong: "#000061"
@@ -417,7 +417,7 @@ colors:
   color-fg-text-accent-lime-strong: "#1a2e05"
   color-fg-icon-primary: "#0a0a0a"
   color-fg-icon-secondary: "#525252"
-  color-fg-icon-disabled: "#0a0a0a4d"
+  color-fg-icon-disabled: "#0a0a0a33"
   color-fg-icon-negative: "#e7000b"
   color-fg-icon-positive: "#008236"
   color-fg-icon-system-error: "#e7000b"
@@ -447,10 +447,10 @@ colors:
   color-fg-icon-system-warning: "#ca3500"
   color-fg-stroke-system-error: "#e7000b"
   color-bg-surface-secondary: "#f5f5f5"
-  color-bg-surface-disabled: "#0a0a0a1a"
+  color-bg-surface-disabled: "#0a0a0a05"
   color-bg-surface-transparent: "#ffffff00"
   color-bg-surface-inverse-transparent: "#0a0a0a00"
-  color-bg-surface-inverse-disabled: "#ffffff33"
+  color-bg-surface-inverse-disabled: "#ffffff0d"
   color-bg-surface-negative: "#d4000a"
   color-bg-surface-positive: "#008236"
   color-bg-surface-negative-hover: "#c10007"
@@ -687,7 +687,7 @@ colors:
   overlay-scrim-low: "#0a0a0a33"
   color-fg-text-inverse-positive: "#00a63e"
   color-fg-text-inverse-negative: "#fb2c36"
-  color-fg-text-inverse-disabled: "#ffffff66"
+  color-fg-text-inverse-disabled: "#ffffff4d"
   color-fg-text-inverse-system-warning: "#f54900"
   color-fg-text-inverse-system-success: "#00a63e"
   color-fg-text-inverse-system-error: "#fb2c36"
@@ -717,7 +717,7 @@ colors:
   color-fg-text-inverse-accent-magenta-strong: "#ffecf8"
   color-fg-icon-inverse-primary: "#ffffff"
   color-fg-icon-inverse-secondary: "#d4d4d4"
-  color-fg-icon-inverse-disabled: "#ffffff66"
+  color-fg-icon-inverse-disabled: "#ffffff4d"
   color-fg-icon-inverse-negative: "#fb2c36"
   color-fg-icon-inverse-positive: "#00a63e"
   color-fg-icon-inverse-system-error: "#fb2c36"
@@ -1598,7 +1598,7 @@ spacing:
   gap-md: 16px
   gap-xl: 24px
   gap-4xl: 48px
-  color-bg-overlay-state-disabled: 10px
+  color-bg-overlay-state-disabled: 2px
   color-bg-overlay-state-loading: 5px
   inset-lg: 20px
   gap-3xs: 2px
@@ -1608,8 +1608,8 @@ spacing:
   gap-3xl: 40px
   app-shadow-footer-sm-offset-x: 0px
   app-shadow-footer-sm-offset-y: -2px
-  color-fg-state-disabled: 30px
-  color-fg-state-inverse-disabled: 40px
+  color-fg-state-disabled: 20px
+  color-fg-state-inverse-disabled: 30px
   size-screen-height-2xs: 568px
   size-screen-height-xs: 812px
   size-screen-height-sm: 960px
@@ -1702,7 +1702,7 @@ themes:
       color-fg-text-secondary: "#525252"
       color-bg-surface-system-error: "#ffe2e2"
       color-fg-text-brand-default: "#0064fa"
-      color-fg-text-disabled: "#0a0a0a4d"
+      color-fg-text-disabled: "#0a0a0a33"
       color-bg-surface-system-warning: "#ffedd4"
       color-fg-text-primary: "#0a0a0a"
       color-fg-text-brand-strong: "#000061"
@@ -1742,7 +1742,7 @@ themes:
       color-fg-text-accent-lime-strong: "#1a2e05"
       color-fg-icon-primary: "#0a0a0a"
       color-fg-icon-secondary: "#525252"
-      color-fg-icon-disabled: "#0a0a0a4d"
+      color-fg-icon-disabled: "#0a0a0a33"
       color-fg-icon-negative: "#e7000b"
       color-fg-icon-positive: "#008236"
       color-fg-icon-system-error: "#e7000b"
@@ -1772,10 +1772,10 @@ themes:
       color-fg-icon-system-warning: "#ca3500"
       color-fg-stroke-system-error: "#e7000b"
       color-bg-surface-secondary: "#f5f5f5"
-      color-bg-surface-disabled: "#0a0a0a1a"
+      color-bg-surface-disabled: "#0a0a0a05"
       color-bg-surface-transparent: "#ffffff00"
       color-bg-surface-inverse-transparent: "#0a0a0a00"
-      color-bg-surface-inverse-disabled: "#ffffff33"
+      color-bg-surface-inverse-disabled: "#ffffff0d"
       color-bg-surface-negative: "#d4000a"
       color-bg-surface-positive: "#008236"
       color-bg-surface-negative-hover: "#c10007"
@@ -1871,7 +1871,7 @@ themes:
       color-bg-surface-inverse-sunken: "#0a0a0a"
       color-fg-text-inverse-positive: "#00a63e"
       color-fg-text-inverse-negative: "#fb2c36"
-      color-fg-text-inverse-disabled: "#ffffff66"
+      color-fg-text-inverse-disabled: "#ffffff4d"
       color-fg-text-inverse-system-warning: "#f54900"
       color-fg-text-inverse-system-success: "#00a63e"
       color-fg-text-inverse-system-error: "#fb2c36"
@@ -1901,7 +1901,7 @@ themes:
       color-fg-text-inverse-accent-magenta-strong: "#ffecf8"
       color-fg-icon-inverse-primary: "#ffffff"
       color-fg-icon-inverse-secondary: "#d4d4d4"
-      color-fg-icon-inverse-disabled: "#ffffff66"
+      color-fg-icon-inverse-disabled: "#ffffff4d"
       color-fg-icon-inverse-negative: "#fb2c36"
       color-fg-icon-inverse-positive: "#00a63e"
       color-fg-icon-inverse-system-error: "#fb2c36"
@@ -2059,10 +2059,10 @@ themes:
       color-bg-surface-market-closed: "#1a2d47"
       color-bg-surface-market-stale: "#0a0a0a1a"
     spacing:
-      color-bg-overlay-state-disabled: 10px
+      color-bg-overlay-state-disabled: 2px
       color-bg-overlay-state-loading: 5px
-      color-fg-state-disabled: 30px
-      color-fg-state-inverse-disabled: 40px
+      color-fg-state-disabled: 20px
+      color-fg-state-inverse-disabled: 30px
   dark:
     source: "Sematic Colors"
     colors:
@@ -2081,7 +2081,7 @@ themes:
       color-fg-text-secondary: "#b9b9bc"
       color-bg-surface-system-error: "#82181a"
       color-fg-text-brand-default: "#3484fb"
-      color-fg-text-disabled: "#ffffff66"
+      color-fg-text-disabled: "#ffffff4d"
       color-bg-surface-system-warning: "#7e2a0c"
       color-fg-text-primary: "#ffffff"
       color-fg-text-brand-strong: "#e6f0ff"
@@ -2121,7 +2121,7 @@ themes:
       color-fg-text-accent-lime-strong: "#efffd6"
       color-fg-icon-primary: "#ffffff"
       color-fg-icon-secondary: "#b9b9bc"
-      color-fg-icon-disabled: "#ffffff66"
+      color-fg-icon-disabled: "#ffffff4d"
       color-fg-icon-negative: "#fb2c36"
       color-fg-icon-positive: "#00a63e"
       color-fg-icon-system-error: "#fb2c36"
@@ -2151,10 +2151,10 @@ themes:
       color-fg-icon-system-warning: "#f54900"
       color-fg-stroke-system-error: "#fb2c36"
       color-bg-surface-secondary: "#0f1d30"
-      color-bg-surface-disabled: "#ffffff33"
+      color-bg-surface-disabled: "#ffffff0d"
       color-bg-surface-transparent: "#0a0a0a00"
       color-bg-surface-inverse-transparent: "#ffffff00"
-      color-bg-surface-inverse-disabled: "#0a0a0a1a"
+      color-bg-surface-inverse-disabled: "#0a0a0a05"
       color-bg-surface-negative: "#e7000b"
       color-bg-surface-positive: "#00a83c"
       color-bg-surface-negative-hover: "#fb2c36"
@@ -2250,7 +2250,7 @@ themes:
       color-bg-surface-inverse-sunken: "#0f1d30"
       color-fg-text-inverse-positive: "#008236"
       color-fg-text-inverse-negative: "#e7000b"
-      color-fg-text-inverse-disabled: "#000b1c4d"
+      color-fg-text-inverse-disabled: "#000b1c33"
       color-fg-text-inverse-system-warning: "#ca3500"
       color-fg-text-inverse-system-success: "#008236"
       color-fg-text-inverse-system-error: "#e7000b"
@@ -2280,7 +2280,7 @@ themes:
       color-fg-text-inverse-accent-magenta-strong: "#500724"
       color-fg-icon-inverse-primary: "#000b1c"
       color-fg-icon-inverse-secondary: "#0f1d30"
-      color-fg-icon-inverse-disabled: "#000b1c4d"
+      color-fg-icon-inverse-disabled: "#000b1c33"
       color-fg-icon-inverse-negative: "#e7000b"
       color-fg-icon-inverse-positive: "#008236"
       color-fg-icon-inverse-system-error: "#e7000b"
@@ -2441,10 +2441,10 @@ themes:
     # DesignBridge incorrectly filed them under "spacing:" with a px unit.
     # Apply as layer opacity only (e.g. CSS `opacity: 0.2`). Verify in Figma before implementing.
     spacing:
-      color-bg-overlay-state-disabled: 0.2   # was: 20px (DesignBridge export bug — opacity, not px)
+      color-bg-overlay-state-disabled: 0.05   # was: 20px (DesignBridge export bug — opacity, not px)
       color-bg-overlay-state-loading: 0.1    # was: 10px
-      color-fg-state-disabled: 0.4           # was: 40px
-      color-fg-state-inverse-disabled: 0.3   # was: 30px
+      color-fg-state-disabled: 0.3           # was: 40px
+      color-fg-state-inverse-disabled: 0.2   # was: 30px
   dark-neutral:
     source: "Sematic Colors"
     colors:
